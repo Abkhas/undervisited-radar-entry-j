@@ -167,8 +167,10 @@ def write_answer(output_dir, case_id, ids):
 
 
 def main(argv):
-    input_dir = argv[1] if len(argv) > 1 else "/input"
-    output_dir = argv[2] if len(argv) > 2 else "/output"
+    # In the grader /input and /output are the mounts; a sandbox that stands the
+    # mounts in with host directories names them in the environment instead.
+    input_dir = argv[1] if len(argv) > 1 else os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    output_dir = argv[2] if len(argv) > 2 else os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 
     names = sorted(name for name in os.listdir(input_dir) if name.endswith(".in"))
     if not names:
